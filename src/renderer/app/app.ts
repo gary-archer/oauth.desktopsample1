@@ -39,7 +39,7 @@ export class App {
     public async execute(): Promise<void> {
 
         // Start listening for hash changes
-        window.onhashchange = this.onHashChange;
+        window.addEventListener('hashchange', this.onHashChange);
 
         try {
 

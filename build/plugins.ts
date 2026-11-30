@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import  path from 'path';
+import path from 'node:path';
 import {Plugin} from 'rollup';
 
 /*
@@ -39,7 +39,7 @@ export function notifyBrowser(): Plugin {
             }
 
             await fetch('http://localhost:35729/reload');
-        }
+        },
     };
 
     return plugin;
