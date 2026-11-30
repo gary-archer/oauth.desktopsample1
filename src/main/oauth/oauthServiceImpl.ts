@@ -20,7 +20,6 @@ import {TokenData} from './tokenData';
 /*
  * The entry point class for login and token requests
  */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 export class OAuthServiceImpl implements OAuthService {
 
     private readonly configuration: OAuthConfiguration;

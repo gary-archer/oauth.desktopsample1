@@ -28,7 +28,6 @@ export class HeaderButtonsView {
     /*
      * Render the view
      */
-    /* eslint-disable max-len */
     public load(): void {
 
         DomUtils.createDiv('#container', 'headerbuttons');
