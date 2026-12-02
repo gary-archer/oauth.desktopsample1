@@ -38,15 +38,15 @@ export class App {
      */
     public async execute(): Promise<void> {
 
+        // Support live reload during development
+        if (IS_DEBUG) {
+            await import('./livereload');
+        }
+
         // Start listening for hash changes
         window.addEventListener('hashchange', this.onHashChange);
 
         try {
-
-            // Import the live reload module
-            if (IS_DEBUG) {
-                await import('./livereload');
-            }
 
             // Do the initial render before getting data
             this.initialRender();

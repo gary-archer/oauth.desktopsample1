@@ -1,12 +1,7 @@
-import commonjs from '@rollup/plugin-commonjs';
-import {nodeResolve} from '@rollup/plugin-node-resolve';
-import replace from '@rollup/plugin-replace';
-import terser from '@rollup/plugin-terser';
 import tailwind from '@tailwindcss/postcss';
 import cssnano from 'cssnano';
 import path from 'node:path';
-import {defineConfig, RollupOptions} from 'rollup';
-import esbuild from 'rollup-plugin-esbuild';
+import {defineConfig, RolldownOptions} from 'rolldown';
 import postcss from 'rollup-plugin-postcss';
 import {copyFiles, notifyBrowser} from '../plugins.js';
 
@@ -14,7 +9,21 @@ import {copyFiles, notifyBrowser} from '../plugins.js';
 const isDevelopment = process.env.BUILD === 'debug';
 const outputFolder = 'dist';
 
-const options: RollupOptions = {
+const options: RolldownOptions = {
+
+    platform: 'browser',
+
+    // Prevents Rolldown from throwing UNSUPPORTED_FEATURE on .css imports
+    moduleTypes: {
+        '.css': 'js',
+    },
+
+    transform: {
+        target: 'es2020',
+        define: {
+            IS_DEBUG: JSON.stringify(isDevelopment),
+        },
+    },
 
     input: './src/renderer.ts',
     output: {
@@ -22,6 +31,7 @@ const options: RollupOptions = {
         // Output ECMAScript modules
         dir: outputFolder,
         format: 'esm',
+        minify: !isDevelopment,
 
         // Define chunks names for the entry point app chunk, and any initial chunks referenced in index.html
         entryFileNames: 'app.bundle.js',
@@ -52,26 +62,6 @@ const options: RollupOptions = {
 
     plugins: [
 
-        // Use browser resolution for node_modules
-        nodeResolve({
-            browser: true,
-        }),
-
-        // Convert any commonjs libraries from the node_modules folder to ECMAScript
-        commonjs(),
-
-        // Set IS_DEBUG to true in development mode
-        replace({
-            'IS_DEBUG': JSON.stringify(isDevelopment),
-            preventAssignment: true,
-        }),
-
-        // Use esbuild as an up to date plugin for building typescript code
-        esbuild({
-            tsconfig: './tsconfig.json',
-            target: 'es2020',
-        }),
-
         // Copy these static files to the output folder when a build completes
         copyFiles(outputFolder, [
             'index.html',
@@ -100,9 +90,6 @@ const options: RollupOptions = {
                     cssnano(),
                 ]
             }),
-
-            // Build minified production JavaScript
-            terser(),
         ]),
     ],
 };
