@@ -25,6 +25,7 @@ const options: RolldownOptions = {
         },
     },
 
+    tsconfig: './tsconfig-renderer.json',
     input: './src/renderer.ts',
     output: {
 
