@@ -1,6 +1,6 @@
 import mustache from 'mustache';
 import {ApiClient} from '../api/apiClient';
-import {CompanyTransactions} from '../../shared/api/companyTransactions';
+import type {CompanyTransactions} from '../../shared/api/companyTransactions';
 import {ErrorCodes} from '../../shared/errors/errorCodes';
 import {UIError} from '../../shared/errors/uiError';
 import {DomUtils} from './domUtils';

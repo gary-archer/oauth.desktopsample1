@@ -1,5 +1,5 @@
 import mustache from 'mustache';
-import {Company} from '../../shared/api/company';
+import type {Company} from '../../shared/api/company';
 import {ApiClient} from '../api/apiClient';
 import {DomUtils} from './domUtils';
 

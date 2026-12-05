@@ -3,7 +3,7 @@ import {ErrorCodes} from '../../shared/errors/errorCodes';
 import {ErrorFactory} from '../../shared/errors/errorFactory';
 import {UIError} from '../../shared/errors/uiError';
 import {ErrorFormatter} from '../errors/errorFormatter';
-import {ErrorField} from '../errors/errorField';
+import type {ErrorField} from '../errors/errorField';
 import {DomUtils} from './domUtils';
 
 /*

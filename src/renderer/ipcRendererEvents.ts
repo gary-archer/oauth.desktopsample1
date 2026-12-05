@@ -1,7 +1,7 @@
-import {ApiUserInfo} from '../shared/api/apiUserInfo';
-import {Company} from '../shared/api/company';
-import {CompanyTransactions} from '../shared/api/companyTransactions';
-import {OAuthUserInfo} from '../shared/api/oauthUserInfo';
+import type {ApiUserInfo} from '../shared/api/apiUserInfo';
+import type {Company} from '../shared/api/company';
+import type {CompanyTransactions} from '../shared/api/companyTransactions';
+import type {OAuthUserInfo} from '../shared/api/oauthUserInfo';
 import {UIError} from '../shared/errors/uiError';
 import {IpcEventNames} from '../shared/ipcEventNames';
 

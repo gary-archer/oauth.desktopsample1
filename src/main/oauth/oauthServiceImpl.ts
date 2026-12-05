@@ -1,5 +1,5 @@
 import {
-    AuthorizationRequestResponse,
+    type AuthorizationRequestResponse,
     AuthorizationServiceConfiguration,
     BaseTokenRequestHandler,
     GRANT_TYPE_AUTHORIZATION_CODE,
@@ -8,14 +8,14 @@ import {
 import EventEmitter from 'node:events';
 import {ErrorCodes} from '../../shared/errors/errorCodes';
 import {ErrorFactory} from '../../shared/errors/errorFactory';
-import {OAuthConfiguration} from '../configuration/oauthConfiguration';
+import type {OAuthConfiguration} from '../configuration/oauthConfiguration';
 import {HttpProxy} from '../utilities/httpProxy';
-import {OAuthService} from './oauthService';
+import type {OAuthService} from './oauthService';
 import {CustomRequestor} from './customRequestor';
 import {LoginRequestHandler} from './loginRequestHandler';
 import {LoginState} from './loginState';
 import {LoopbackWebServer} from './loopbackWebServer';
-import {TokenData} from './tokenData';
+import type {TokenData} from './tokenData';
 
 /*
  * The entry point class for login and token requests

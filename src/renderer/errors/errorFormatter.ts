@@ -1,5 +1,5 @@
-import {ErrorField} from './errorField';
-import {UIError} from './uiError';
+import type {ErrorField} from './errorField';
+import {UIError} from '../../shared/errors/uiError';
 
 /*
  * A class to manage error formatting
