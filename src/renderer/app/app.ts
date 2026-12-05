@@ -1,6 +1,6 @@
 import {ApiClient} from '../api/apiClient';
 import {IpcRendererEvents} from '../ipcRendererEvents';
-import {OAuthClient} from '../oauth/oauthClient';
+import type {OAuthClient} from '../oauth/oauthClient';
 import {OAuthClientImpl} from '../oauth/oauthClientImpl';
 import {ErrorView} from '../views/errorView';
 import {HeaderButtonsView} from '../views/headerButtonsView';

@@ -1,6 +1,6 @@
 import mustache from 'mustache';
-import {ApiUserInfo} from '../../shared/api/apiUserInfo';
-import {OAuthUserInfo} from '../../shared/api/oauthUserInfo';
+import type {ApiUserInfo} from '../../shared/api/apiUserInfo';
+import type {OAuthUserInfo} from '../../shared/api/oauthUserInfo';
 import {ApiClient} from '../api/apiClient';
 import {DomUtils} from './domUtils';
 

@@ -1,10 +1,10 @@
-import {ApiUserInfo} from '../../shared/api/apiUserInfo';
-import {Company} from '../../shared/api/company';
-import {CompanyTransactions} from '../../shared/api/companyTransactions';
-import {OAuthUserInfo} from '../../shared/api/oauthUserInfo';
+import type {ApiUserInfo} from '../../shared/api/apiUserInfo';
+import type {Company} from '../../shared/api/company';
+import type {CompanyTransactions} from '../../shared/api/companyTransactions';
+import type {OAuthUserInfo} from '../../shared/api/oauthUserInfo';
 import {ErrorFactory} from '../../shared/errors/errorFactory';
 import {IpcRendererEvents} from '../ipcRendererEvents';
-import {OAuthClient} from '../oauth/oauthClient';
+import type {OAuthClient} from '../oauth/oauthClient';
 
 /*
  * API operations from the renderer side of the app
