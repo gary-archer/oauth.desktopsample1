@@ -60,30 +60,17 @@ const options: RolldownOptions = {
             'index.html',
         ]),
 
-        ...(isDevelopment ? [
+        // Build CSS, and minimize it for production builds
+        postcss({
+            extract: 'app.css',
+            plugins: [
+                tailwind(),
+                ...(isDevelopment ? [] : [cssnano()]),
+            ],
+        }),
 
-            // Build development CSS
-            postcss({
-                extract: 'app.css',
-                plugins: [
-                    tailwind(),
-                ]
-            }),
-
-            // Implement live reload
-            notifyBrowser(),
-
-        ] : [
-
-            // Build minified production CSS
-            postcss({
-                extract: 'app.css',
-                plugins: [
-                    tailwind(),
-                    cssnano(),
-                ]
-            }),
-        ]),
+        // Implement live reloading
+        ...(isDevelopment ? [notifyBrowser()] : []),
     ],
 };
 
