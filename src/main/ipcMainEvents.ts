@@ -47,6 +47,7 @@ export class IpcMainEvents {
         ipcMain.handle(IpcEventNames.ON_LOGIN_REACTIVATE, this.onLoginReactivate);
         ipcMain.handle(IpcEventNames.ON_LOGOUT, this.onLogout);
         ipcMain.handle(IpcEventNames.ON_TOKEN_REFRESH, this.onTokenRefresh);
+        ipcMain.handle(IpcEventNames.ON_CLEAR_LOGIN_STATE, this.onClearLoginState);
         ipcMain.handle(IpcEventNames.ON_EXPIRE_ACCESS_TOKEN, this.onExpireAccessToken);
         ipcMain.handle(IpcEventNames.ON_EXPIRE_REFRESH_TOKEN, this.onExpireRefreshToken);
     }
