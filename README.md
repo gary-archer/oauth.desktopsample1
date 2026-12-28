@@ -14,7 +14,7 @@ The app is a simple UI with some basic navigation between views, to render ficti
 Its data is returned from an OAuth-secured API that uses claims-based authorization.\
 The app uses user attributes from both the OpenID Connect userinfo endpoint and its API.
 
-![Desktop App Views](./images/views.png)
+![Desktop App Views](./images/views.jpg)
 
 ## Local Development Quick Start
 
@@ -28,7 +28,7 @@ Then build and run the app with the following command:
 The app prompts to run a code flow and authenticate the user.\
 The login runs in the default system browser and the app cannot access the user's credentials:
 
-![Desktop App Login](./images/login.png)
+![Desktop App Login](./images/login.jpg)
 
 You can sign in using my AWS Cognito test account:
 
