@@ -2,6 +2,7 @@ import {
     AuthorizationError,
     AuthorizationRequest,
     AuthorizationRequestHandler,
+    type AuthorizationRequestJson,
     type AuthorizationRequestResponse,
     AuthorizationResponse,
     AuthorizationServiceConfiguration,
@@ -43,16 +44,19 @@ export class LoginRequestHandler extends AuthorizationRequestHandler {
     public async execute(redirectUri: string): Promise<AuthorizationRequestResponse> {
 
         // Set request parameters and use prompt=login to force a new login
-        const requestJson = {
+        const requestJson: AuthorizationRequestJson = {
             response_type: AuthorizationRequest.RESPONSE_TYPE_CODE,
             client_id: this.configuration.clientId,
             redirect_uri: redirectUri,
             scope: this.configuration.scope,
-            extras: {
-                resource: this.configuration.resource,
-                prompt: 'login',
-            },
         };
+
+        // Some authorization servers require the resource parameter to get the correct access token audience
+        if (this.configuration.resource) {
+            requestJson.extras = {
+                resource: this.configuration.resource,
+            };
+        }
 
         // Create the request
         const authorizationRequest = new AuthorizationRequest(requestJson, new NodeCrypto(), true);
