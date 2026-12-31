@@ -245,6 +245,7 @@ export class IpcMainEvents {
         this.onLoginReactivate = this.onLoginReactivate.bind(this);
         this.onLogout = this.onLogout.bind(this);
         this.onTokenRefresh = this.onTokenRefresh.bind(this);
+        this.onClearLoginState = this.onClearLoginState.bind(this);
         this.onExpireAccessToken = this.onExpireAccessToken.bind(this);
         this.onExpireRefreshToken = this.onExpireRefreshToken.bind(this);
     }

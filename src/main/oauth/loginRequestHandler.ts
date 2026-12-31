@@ -49,7 +49,8 @@ export class LoginRequestHandler extends AuthorizationRequestHandler {
             redirect_uri: redirectUri,
             scope: this.configuration.scope,
             extras: {
-                'prompt': 'login',
+                resource: this.configuration.resource,
+                prompt: 'login',
             },
         };
 
