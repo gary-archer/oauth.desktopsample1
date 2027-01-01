@@ -50,7 +50,13 @@ You can sign in using my AWS Cognito test account:
 
 - The desktop app uses Electron with vanilla TypeScript.
 
+## Cloud Infrastructure
+
+AWS S3 and Cloudfront provide HTTPS internet URLs for the following app resources:
+
+- An external web page for the login redirect URI, for reliable response handling and password autofill.
+
 ## Further Information
 
-- The [Initial Desktop App](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/desktop-apps-overview.mdx) post explains the setup and OAuth integration.
+- The [Initial Desktop App](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/desktop-apps-overview.mdx) posts explain the setup and OAuth integration.
 - The [Final React Desktop App](https://github.com/gary-archer/oauth.desktopsample.final) code sample adds some finishing touches to complete the app.
