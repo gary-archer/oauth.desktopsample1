@@ -122,7 +122,7 @@ export class OAuthServiceImpl implements OAuthService {
     public expireAccessToken(): void {
 
         if (this.tokens && this.tokens.accessToken) {
-            this.tokens.accessToken = `${this.tokens.accessToken}x`;
+            this.tokens.accessToken = `x${this.tokens.accessToken}`;
         }
     }
 
@@ -133,7 +133,7 @@ export class OAuthServiceImpl implements OAuthService {
     public expireRefreshToken(): void {
 
         if (this.tokens && this.tokens.refreshToken) {
-            this.tokens.refreshToken = `${this.tokens.refreshToken}x`;
+            this.tokens.refreshToken = `x${this.tokens.refreshToken}`;
             this.tokens.accessToken = null;
         }
     }

@@ -81,12 +81,12 @@ while [ ! -f ./dist/app.bundle.js ]; do
 done
 
 #
-# In some cases, you may need to work around this Electron issue:
+# On Linux you may need to work around this Electron issue:
 # - https://github.com/electron/electron/issues/42510
 #  
-#if [ "$PLATFORM" == 'LINUX' ]; then
-#  sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-#fi
+if [ "$PLATFORM" == 'LINUX' ]; then
+  sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+fi
 
 #
 # Run the app using Electron's platform support
