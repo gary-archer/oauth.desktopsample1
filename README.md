@@ -6,7 +6,10 @@
 
 ## Overview
 
-An initial cross-platform desktop app secured with OAuth and OpenID Connect.
+An initial cross-platform desktop app secured with OAuth and OpenID Connect:
+
+- The app uses the AppAuth pattern to implement a code flow with PKCE.
+- The app receives the login response using a loopback URI and an HTTP server.
 
 ## Views
 
@@ -32,8 +35,7 @@ Build and run the app with the following command:
 ./start.sh
 ```
 
-The app prompts to run a code flow and authenticate the user.  
-The login runs in the default system browser and the app cannot access the user's credentials:  
+Run a login in the system browser so that the app cannot access the user's credentials:  
 
 ![Desktop App Login](./images/login.jpg)
 
@@ -43,8 +45,6 @@ You can sign in using my AWS Cognito test account:
 - User: guestuser@example.com
 - Password: GuestPassword1
 ```
-
-The app receives the login response using a loopback redirect URI and test lifecycle operations.  
 
 ## Programming Languages
 
